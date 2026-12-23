@@ -35,10 +35,8 @@ export function formatRange(start, end) {
 }
 
 export function projectKind(project) {
-  const name = project?.name || ''
-  if (/zoho/i.test(name)) return 'support'
-  if (/mockapi|apex helper|portfolio/i.test(name)) return 'tools'
-  return 'salesforce'
+  const type = (project?.type || '').trim().toLowerCase()
+  return type || 'salesforce'
 }
 
 export function featuredProjects(projects) {

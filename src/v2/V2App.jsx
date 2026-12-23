@@ -22,16 +22,16 @@ import { PORTFOLIO_VERSION } from '../config'
 import './v2.css'
 
 const FILTERS = [
-  { id: 'all', label: 'All' },
   { id: 'salesforce', label: 'Salesforce' },
   { id: 'tools', label: 'Tools' },
   { id: 'support', label: 'Support' },
+  { id: 'fun', label: 'Fun' },
 ]
 
 const LEAD = 'I build identity, login, and Experience Cloud systems for Salesforce communities — device activation, passwordless auth, and social login.'
 
 function V2App() {
-  const [filter, setFilter] = useState('all')
+  const [filter, setFilter] = useState('salesforce')
   const profileQuery = useQuery({ queryKey: ['profile'], queryFn: getProfile, staleTime: 60000 })
   const projectsQuery = useQuery({ queryKey: ['projects'], queryFn: getProjects, staleTime: 60000 })
   const skillsQuery = useQuery({ queryKey: ['Skills'], queryFn: getSkills, staleTime: 60000 })
@@ -53,7 +53,7 @@ function V2App() {
   const featured = useMemo(() => featuredProjects(projects), [projects])
   const visibleProjects = useMemo(() => {
     const list = projects || []
-    return filter === 'all' ? list : list.filter((project) => projectKind(project) === filter)
+    return list.filter((project) => projectKind(project) === filter)
   }, [filter, projects])
   const skillGroups = useMemo(() => groupSkills(skillsQuery.data), [skillsQuery.data])
 
@@ -157,6 +157,11 @@ function V2App() {
                 ) : null}
               </li>
             ))}
+            {!loading && !visibleProjects.length ? (
+              <li className="v2-work-item">
+                <p>No projects in this tab yet.</p>
+              </li>
+            ) : null}
           </ol>
         </section>
 
